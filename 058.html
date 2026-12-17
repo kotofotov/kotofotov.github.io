@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox Галерея с просмотром во весь экран</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #333333;
+      padding: 30px 20px;
+      color: #FFF;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* Главный Flex-контейнер */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Карточка с картинкой */
+    .gallery-item {
+      flex: 1 1 220px;
+      max-width: 300px;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      background-color: #333333;
+      cursor: pointer; /* Показываем, что на картинку можно нажать */
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Модальное окно (Лайтбокс) на Flexbox */
+    .lightbox {
+      display: none;           /* Скрыто по умолчанию */
+      position: fixed;         /* Поверх всей страницы */
+      inset: 0;                /* Растягиваем на весь экран (top/right/bottom/left: 0) */
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center; /* Центрируем картинку по горизонтали */
+      align-items: center;     /* Центрируем картинку по вертикали */
+      z-index: 1000;
+      padding: 20px;
+      cursor: pointer;         /* Курсор-рука для всего окна */
+    }
+
+    /* Класс для показа модального окна */
+    .lightbox.active {
+      display: flex;
+    }
+
+    /* Увеличенная картинка */
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      object-fit: contain;     /* Показываем картинку целиком без обрезки */
+    }
+
+    /* Кнопка закрытия (крестик) */
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover {
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Галерея на Flexbox</h1>
+
+  <div class="gallery">
+    <div class="gallery-item"><img src="slideshow/photo001.jpg" alt="Картинка 1"></div>
+    <div class="gallery-item"><img src="slideshow/photo002.jpg" alt="Картинка 2"></div>
+    <div class="gallery-item"><img src="slideshow/photo003.jpg" alt="Картинка 3"></div>
+    <div class="gallery-item"><img src="slideshow/photo004.jpg" alt="Картинка 4"></div>
+    <div class="gallery-item"><img src="slideshow/photo005.jpg" alt="Картинка 5"></div>
+    <div class="gallery-item"><img src="slideshow/photo006.jpg" alt="Картинка 6"></div>
+    <div class="gallery-item"><img src="slideshow/photo007.jpg" alt="Картинка 7"></div>
+    <div class="gallery-item"><img src="slideshow/photo008.jpg" alt="Картинка 8"></div>
+    <div class="gallery-item"><img src="slideshow/photo009.jpg" alt="Картинка 9"></div>
+    <div class="gallery-item"><img src="slideshow/photo010.jpg" alt="Картинка 10"></div>
+  </div>
+
+  <!-- Полноэкранный просмотр -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="closeBtn">&times;</span>
+    <img src="" alt="Увеличенное изображение" id="lightboxImg">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const galleryImages = document.querySelectorAll('.gallery-item img');
+
+    // Открытие картинки при клике
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    // Закрытие по клику в любое место (фон, картинка или крестик)
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+    // Закрытие по клавише Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('active');
+      }
+    });
+  </script>
+
+<center>
+<a href="/" onclick="if (history.length > 1) { history.back(); return false; }"
+   onmouseover="this.style.color='red'"
+   onmouseout="this.style.color='green'"
+   style="display: flex;
+     justify-content: center;
+     align-items: center;
+     width: 95%;
+     height: 100px;
+     text-align: center;
+     text-decoration: none;
+     color: green;
+     font-size: 32px;
+     font-weight: bold;
+     cursor: pointer;
+     border:  6px solid #ccc;
+     border-radius: 20px;
+     margin:70px 0px 70px 0px;
+     padding:0px 0px 0px 0px;">← Назад</a>
+</center>
+
+</body>
+</html>
